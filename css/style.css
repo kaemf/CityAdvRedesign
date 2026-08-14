@@ -1,0 +1,1077 @@
+﻿/* ============ Citi Advertising — landing (from Figma) ============ */
+
+@font-face {
+  font-family: "Oddval";
+  src: url("../assets/fonts/oddval/Oddval-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anonymous Pro";
+  src: url("../assets/fonts/AnonymousPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anonymous Pro";
+  src: url("../assets/fonts/AnonymousPro-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f4f6fb;
+  --ink: #1d1d1d;
+  --ink-soft: #323232;
+  --accent: #2d00f5;
+  --yellow: #fac95a;
+  --purple: #9178ff;
+  --lilac: #cdc2ff;
+  --card: #ffffff;
+  --hero-card: #faf5ff;
+  --dot-idle: rgba(59, 59, 59, 0.13);
+  --font-display: "Oddval", "Arial Black", sans-serif;
+  --font-body: "Anonymous Pro", "Courier New", monospace;
+  --container: 120rem;
+  --gutter: 3.125rem;
+  --radius: 2rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Корень масштабируется с шириной окна: на 1920px = 16px (1:1 с макетом),
+   на других ширинах — пропорционально (как зум кадра в Figma), пол 10px.
+   Все размеры в rem следуют за ним. */
+html { scroll-behavior: smooth; overflow-x: clip; font-size: max(10px, 0.83333vw); }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+/* Видимый фокус только для клавиатурной навигации */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+h1, h2, h3, h4, .giant {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 0.9;
+  color: var(--ink);
+}
+
+.txt-accent { color: var(--accent); }
+.txt-gray { color: #a2a2a2; }
+
+.giant {
+  font-size: 12.5rem;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-pill {
+  display: inline-flex;
+  align-items: stretch;
+  border: none;
+  padding: 0;
+  background: none;
+}
+.btn-pill__label {
+  display: inline-flex;
+  align-items: center;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 0.9;
+  padding: 1.25rem 1.875rem;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  transition: background 0.25s ease;
+}
+.btn-pill--sm .btn-pill__label { font-size: 1.125rem; }
+.btn-pill .btn-circle { margin-left: 0; }
+.btn-pill:hover .btn-pill__label,
+.btn-pill:hover .btn-circle { background: #2500c4; }
+
+.btn-circle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.0625rem;
+  height: 4.0625rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.btn-circle svg { width: 2.125rem; height: 2.125rem; }
+.btn-circle--sm { width: 3.5625rem; height: 3.5625rem; }
+.btn-circle--sm svg { width: 1.625rem; height: 1.625rem; }
+a.btn-circle:hover { transform: rotate(45deg); }
+
+/* ---------- Dots ---------- */
+
+.dots { display: flex; gap: 3px; }
+.dots--center {
+  justify-content: center;
+  margin-top: 3.0625rem;
+}
+.dot,
+.hero__dots button {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  border-radius: 50%;
+  background: var(--dot-idle);
+  padding: 0;
+  transition: background 0.3s ease;
+}
+.dot.is-active,
+.hero__dots button.is-active { background: rgba(250, 201, 90, 0.6); }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+/* Фото отзеркалено и кадрировано как в макете: видна средняя полоса кадра
+   (u 0–0.916, v 0.286–0.755), вытянутая по вертикали — дома выше и стройнее */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/simone-hutsch-eXBqaHUt994-unsplash.jpg") no-repeat;
+  background-size: 109.2% 213.5%;
+  background-position: 0% 53.9%;
+  transform: scaleX(-1);
+}
+/* Контент hero масштабируется так, чтобы композиция кадра 1920x1192 целиком
+   помещалась в окно: на невысоких экранах всё пропорционально мельче. */
+.hero .container {
+  --hz: clamp(0.55, calc((100vh * 1920) / (100vw * 1192)), 1);
+  zoom: var(--hz);
+  width: calc(100% / var(--hz));
+  max-width: calc(var(--container) / var(--hz));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Полосатый переход в фон, как в макете («перехід»): тонкие полосы → толстые → сплошной фон */
+.hero__fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 18.8125rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%, transparent 18.6%,
+    var(--bg) 18.6%, var(--bg) 18.94%,
+    transparent 18.94%, transparent 36.5%,
+    var(--bg) 36.5%, var(--bg) 38.5%,
+    transparent 38.5%, transparent 53.2%,
+    var(--bg) 53.2%, var(--bg) 56.5%,
+    transparent 56.5%, transparent 68.1%,
+    var(--bg) 68.1%, var(--bg) 73.1%,
+    transparent 73.1%, transparent 81.4%,
+    var(--bg) 81.4%, var(--bg) 87.4%,
+    transparent 87.4%, transparent 93%,
+    var(--bg) 93%, var(--bg) 100%
+  );
+  pointer-events: none;
+}
+
+/* nav */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding-top: 3.125rem;
+}
+.nav__logo { flex: none; }
+.nav__logo img { width: 11.25rem; height: auto; }
+.nav__menu { display: flex; align-items: center; gap: 17.8125rem; }
+.nav__links { display: flex; gap: 4.0625rem; }
+.nav__links a,
+.nav__phone, .nav__lang { font-size: 1.375rem; color: var(--bg); white-space: nowrap; }
+.nav__links a { position: relative; }
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -0.375rem;
+  width: 0; height: 2px;
+  background: var(--yellow);
+  transition: width 0.25s ease;
+}
+.nav__links a:hover::after { width: 100%; }
+.nav__extra { display: flex; align-items: center; gap: 4.5rem; }
+.nav__phone, .nav__lang { font-weight: 700; }
+.nav__burger { display: none; flex-direction: column; gap: 0.375rem; }
+.nav__burger span { width: 1.75rem; height: 3px; background: var(--bg); border-radius: 2px; }
+
+/* hero body */
+.hero__body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3.75rem;
+  margin-top: 8rem;
+}
+.hero__widget { display: flex; gap: 1.25rem; align-items: flex-start; }
+.hero__dots { display: flex; flex-direction: column; gap: 3px; margin-top: 2.625rem; }
+
+.hero__card {
+  width: 27.25rem;
+  min-height: 9.5625rem;
+  background: var(--hero-card);
+  border-radius: var(--radius);
+  padding: 1.5625rem;
+  color: var(--ink);
+}
+/* Мобільний трек каруселі існує в DOM завжди, але поза мобільним — прихований */
+.hero__track { display: none; }
+.hero__card-inner { display: flex; gap: 0; align-items: flex-start; justify-content: space-between; }
+.hero__card-text { max-width: 16.625rem; transition: opacity 0.3s ease, transform 0.3s ease; }
+.hero__card.is-fading .hero__card-text { opacity: 0; transform: translateY(-0.375rem); }
+.hero__card-text h3 {
+  font-size: 1.625rem;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  line-height: 0.9;
+  /* Резерв під 2 рядки: 1- і 2-рядкові назви більше не зсувають текст нижче */
+  min-height: 2.925rem;
+}
+.hero__card-text p { font-size: 1.375rem; line-height: 0.9; color: var(--ink); }
+.hero__card .btn-circle--sm { margin-top: 2.875rem; }
+
+.hero__intro { width: 36.1875rem; max-width: 100%; flex: none; }
+.hero__intro h1 { font-size: 2.625rem; line-height: 0.9; margin-bottom: 2.125rem; }
+.hero__intro h1 .ind-1 { padding-left: 1em; }
+.hero__intro h1 .ind-2 { padding-left: 2em; }
+.hero__intro h1 .dot-accent { color: var(--accent); }
+.hero__intro p { font-size: 1.375rem; line-height: 0.9; max-width: 23.625rem; margin-bottom: 2.5rem; }
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12.5rem;
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding: 5.25rem 0 10.125rem;
+  user-select: none;
+}
+@media (min-width: 1500px) {
+  .hero__intro { margin-right: 0.875rem; }
+}
+
+/* ---------- Stats ---------- */
+
+.stats { padding: 7.5rem 0 0; }
+.stats__head { max-width: 39.125rem; margin: 0 auto; text-align: center; }
+.stats__head h2 { font-size: 2.625rem; line-height: 0.9; margin-bottom: 3.75rem; }
+.stats__head p { font-size: 1.375rem; line-height: 1; }
+.stats__row {
+  display: flex;
+  justify-content: center;
+  gap: 5.0625rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.stats__item { display: flex; flex-direction: column; gap: 1.0625rem; align-items: flex-start; }
+.stats__num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 9.375rem;
+  line-height: 0.9;
+}
+.stats__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 0.9;
+}
+.stats__item:first-child .stats__label { text-align: center; }
+
+/* ---------- About ---------- */
+
+.about { padding: 7.5rem 0 0; }
+.about__grid {
+  display: grid;
+  grid-template-columns: 27.5rem 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about__left .section-label { margin-bottom: 10.6875rem; display: block; line-height: 0.9; }
+.about__texts { display: flex; flex-direction: column; gap: 2.25rem; max-width: 27.5rem; }
+.about__texts p { font-size: 1.375rem; line-height: 1; }
+.about__right { max-width: 56.25rem; justify-self: end; padding-top: 0.5rem; }
+.about__statement {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.625rem;
+  line-height: 0.95;
+  margin-bottom: 10.6875rem;
+}
+
+/* ---------- Clients ---------- */
+
+.clients { padding: 7.5rem 0 0; }
+.clients__title {
+  text-align: center;
+  font-size: 4rem;
+  line-height: 0.9;
+  margin-bottom: 3.75rem;
+}
+.clients__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+.clients__grid > * {
+  min-height: 21.75rem;
+  border-radius: var(--radius);
+}
+.clients__quote {
+  background: var(--purple);
+  color: var(--bg);
+  padding: 2.4375rem 2.3125rem 2.8125rem 2.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.3125rem;
+}
+.clients__badges { display: flex; gap: 1rem; flex-wrap: wrap; }
+.clients__badges span {
+  background: var(--lilac);
+  border-radius: 1.5rem;
+  padding: 0.3125rem 0.625rem;
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+.clients__quote-body p { font-size: 1.375rem; line-height: 0.9; }
+.clients__quote-author { font-weight: 700; margin-top: 2.5rem; }
+.clients__logo {
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+}
+.clients__logo img { max-width: 9.375rem; max-height: 6.5625rem; object-fit: contain; }
+.center-cta { display: flex; justify-content: center; margin-top: 0.875rem; }
+
+/* ---------- Services ---------- */
+
+.services { padding: 7.5rem 0 0; }
+.services__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-bottom: 3.75rem;
+}
+.services__list {
+  width: min(56.25rem, 100%);
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9375rem;
+}
+.service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  border-radius: var(--radius);
+  padding: 0.9375rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  /* Однакова фіксована висота для активного і неактивного рядка:
+     перемикання не зсуває сторінку ні на піксель */
+  min-height: 12rem;
+  max-height: 12rem;
+  transition: padding 0.35s ease;
+}
+.service__bg {
+  position: absolute !important;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.service__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+.service.is-active .service__bg { opacity: 1; }
+.service > * { position: relative; }
+.service.is-active { padding: 1.875rem; }
+.service__text { width: min(37.1875rem, 100%); flex: none; }
+.service__text h3 { font-size: 2.5rem; line-height: 1; margin-bottom: 1.25rem; transition: color 0.35s ease; }
+.service__text p { font-size: 1.375rem; line-height: 1; max-width: 37.1875rem; color: var(--ink-soft); transition: color 0.35s ease; }
+.service.is-active .service__text h3 { color: var(--bg); }
+.service.is-active .service__text p { color: var(--bg); font-weight: 700; line-height: 1.2; }
+
+/* ---------- Projects ---------- */
+
+.projects { padding: 7.5rem 0 0; }
+.projects__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-bottom: 3.75rem;
+}
+.projects__head h2 { font-size: 5.625rem; line-height: 0.95; }
+.projects__head h2 .shift-r { display: block; text-align: right; }
+/* Розкриття карток: нативна анімація колонок гріда. Розкрита колонка —
+   ~900fr проти 440fr у сусідів (900/440 = 2.05). Стан — data-open на гріді. */
+.projects__grid {
+  display: grid;
+  grid-template-columns: 2.05fr 1fr 1fr;
+  gap: 1.25rem;
+  transition: grid-template-columns 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.projects__grid[data-open="1"] { grid-template-columns: 1fr 2.05fr 1fr; }
+.projects__grid[data-open="2"] { grid-template-columns: 1fr 1fr 2.05fr; }
+.project {
+  position: relative;
+  min-width: 0;
+  min-height: 43.75rem;
+  border-radius: 0.9375rem;
+  padding: 3.125rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.project .project__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+/* Однаковий для всіх карток зум фото при розкритті */
+.project.is-open .project__bg { transform: scale(1.05); }
+/* В макете фон широкой карточки — кроп левой части фото */
+.project--wide .project__bg { background-position: 0% 50%; }
+.project__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.18));
+}
+/* У вузьких карток — помітно темніша підкладка, щоб текст не зливався з фото */
+.project:not(.project--wide) .project__bg::after {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.22) 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+/* Розкрита вузька картка: рівне затемнення під повний контент */
+.project:not(.project--wide).is-open .project__bg::after {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+}
+/* Контент вузьких карток — світлим по затемненому фото */
+.project:not(.project--wide) h3,
+.project:not(.project--wide) .project__fact p { color: #f4f6fb; }
+
+.project > * { position: relative; }
+.project--wide { min-height: 56.6875rem; }
+.project h3 { font-size: 2.625rem; line-height: 1; color: var(--ink); margin-bottom: 1.25rem; }
+.project .tag { align-self: flex-start; }
+
+.tag {
+  display: inline-block;
+  border-radius: 1.5rem;
+  padding: 0.3125rem 0.625rem;
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+.tag--yellow { background: var(--yellow); color: var(--ink); }
+.tag--light { background: var(--bg); color: var(--ink); font-size: 1.375rem; }
+
+.project__top { display: flex; flex-direction: column; gap: 1.875rem; }
+.project__facts { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.project__fact { display: flex; flex-direction: column; gap: 0.625rem; align-items: flex-start; }
+.project__fact:first-child { max-width: 15.3125rem; }
+.project__fact:last-child { max-width: 20.5625rem; }
+.project__fact p { font-size: 1.375rem; line-height: 1; }
+.project__bottom { margin-top: auto; }
+.project__bottom h3 { font-size: 2rem; color: #fff; }
+
+/* Повний контент видно тільки в розкритої картки: fade після розширення */
+.project__top,
+.project > .btn-pill {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+.project.is-open .project__top,
+.project.is-open > .btn-pill {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease 0.25s, visibility 0s;
+}
+/* Ім'я + тег унизу — оверлей поверх картки, видно тільки у згорнутої */
+.project__bottom {
+  position: absolute;
+  left: 3.125rem;
+  right: 3.125rem;
+  bottom: 3.125rem;
+  margin-top: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease 0.25s;
+}
+.project.is-open .project__bottom {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* ---------- Contact ---------- */
+
+.contact { padding: 6.5625rem 0 0; }
+.contact__card {
+  position: relative;
+  background: var(--card);
+  border-radius: 1.5625rem;
+  padding: 7rem 3.125rem;
+  overflow: hidden;
+}
+.contact__decor {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  opacity: 0.9;
+  z-index: 0;
+}
+.contact__head, .contact__body, .contact__actions { position: relative; z-index: 1; }
+/* Клавиши-декор: стоят крестом слева, повороты и зеркалирование — из матриц Figma */
+@media (min-width: 1201px) {
+  .contact__decor { display: block; }
+  .contact__decor--1 {
+    width: 40.4%;
+    height: 5.9375rem;
+    left: 31.4%;
+    top: 18rem;
+    transform: matrix(-0.88, 0.475, 0.475, 0.88, 0, 0);
+    transform-origin: 0 0;
+  }
+  .contact__decor--2 {
+    width: 49.3%;
+    height: 7.25rem;
+    left: -5.9%;
+    top: 27.5625rem;
+    transform: matrix(0.9975, -0.0706, 0.0706, 0.9975, 0, 0);
+    transform-origin: 0 0;
+  }
+}
+.contact__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3.75rem;
+  margin-bottom: 5rem;
+  color: #000;
+}
+.contact__head h2 { font-size: 4rem; line-height: 0.9; }
+.contact__head h2 .shift-r { display: block; text-align: right; }
+.contact__head p { font-size: 1.375rem; line-height: 1; max-width: 41.125rem; }
+
+.contact__body { display: flex; justify-content: flex-end; }
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  align-items: flex-start;
+  align-self: flex-end;
+  margin-right: auto;
+}
+.contact__socials { display: flex; gap: 1.25rem; }
+.contact__chip {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #202020;
+  border-bottom: 1px solid #000;
+  padding: 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.contact__chip[href^="mailto"] { line-height: 1.2; color: var(--ink); }
+.contact__chip:hover { color: var(--accent); border-color: var(--accent); }
+
+.contact__form {
+  width: min(53.125rem, 100%);
+  padding: 0 2.1875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5625rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.625rem; }
+.field label { font-size: 1.375rem; font-weight: 700; color: #2a2a2a; }
+.field input {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #3b3b3b;
+  padding: 1.25rem 1.875rem;
+  height: 3.625rem;
+  transition: border-color 0.2s ease;
+}
+.field input:focus:not(:focus-visible) { outline: none; }
+.field input::placeholder { color: #767676; }
+.field input:focus { border-color: var(--accent); }
+.field input.is-error { border-color: #e2483d; }
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.125rem;
+  color: #3b3b3b;
+  cursor: pointer;
+  margin-top: 0.9375rem;
+}
+.checkbox input { position: absolute; opacity: 0; }
+.checkbox__box {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid #3b3b3b;
+  border-radius: 0.25rem;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.checkbox input:checked + .checkbox__box { background: var(--accent); border-color: var(--accent); }
+.checkbox input:checked + .checkbox__box::after {
+  content: "";
+  width: 0.375rem;
+  height: 0.75rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.checkbox.is-error { color: #e2483d; }
+.checkbox.is-error .checkbox__box { border-color: #e2483d; }
+
+.contact__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+.contact__done {
+  text-align: right;
+  margin-top: 1.25rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+/* Резервуємо рядок під повідомлення, щоб layout не стрибав при появі
+   (тільки <=1200, щоб не змінювати десктопний макет) */
+@media (max-width: 1200px) {
+  .contact__done[hidden] { display: block; visibility: hidden; }
+}
+
+/* ---------- Skyline band ---------- */
+
+.skyline {
+  margin-top: 7.5rem;
+  height: 18.8125rem;
+  position: relative;
+  overflow: hidden;
+}
+/* Слой с фото в 4 раза выше ленты — параллакс с большим ходом (как было
+   на background-position: сотни пикселей дрейфа за проход) */
+.skyline__img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -150%;
+  height: 400%;
+  background: url("../assets/Gemini_Generated_Image_xub879xub879xub8.jpg") center / cover no-repeat;
+}
+/* Тот же полосатый переход, что в hero, но зеркально: сплошной фон сверху → полосы → фото */
+.skyline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    transparent 0%, transparent 18.6%,
+    var(--bg) 18.6%, var(--bg) 18.94%,
+    transparent 18.94%, transparent 36.5%,
+    var(--bg) 36.5%, var(--bg) 38.5%,
+    transparent 38.5%, transparent 53.2%,
+    var(--bg) 53.2%, var(--bg) 56.5%,
+    transparent 56.5%, transparent 68.1%,
+    var(--bg) 68.1%, var(--bg) 73.1%,
+    transparent 73.1%, transparent 81.4%,
+    var(--bg) 81.4%, var(--bg) 87.4%,
+    transparent 87.4%, transparent 93%,
+    var(--bg) 93%, var(--bg) 100%
+  );
+}
+
+/* ---------- Footer ---------- */
+
+.footer { padding: 9.5625rem 0 3.125rem; }
+.footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3.75rem;
+}
+.footer__logo img { width: 7.5rem; height: auto; }
+.footer__cols {
+  display: flex;
+  justify-content: space-between;
+  gap: 3.75rem;
+  flex-wrap: wrap;
+  width: min(71.375rem, 100%);
+  margin-left: auto;
+}
+.footer__col h4 { font-size: 1.625rem; line-height: 1.2; margin-bottom: 1.25rem; }
+.footer__col ul { display: flex; flex-direction: column; gap: 0.9375rem; }
+.footer__col li { font-size: 1.125rem; line-height: 1; }
+.footer__col a:hover { color: var(--accent); }
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 6.25rem;
+  flex-wrap: wrap;
+}
+.footer__socials { display: flex; gap: 1.875rem; }
+.footer__socials a {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--accent);
+  padding: 0.3125rem 0;
+  border-bottom: 1px solid var(--accent);
+  text-align: center;
+}
+.footer__legal { display: flex; gap: 2.5rem; font-size: 1rem; }
+.footer__legal a:hover { color: var(--accent); }
+
+/* ---------- Animation support (GSAP + ambient) ---------- */
+
+/* Фон hero чуть «дышит» кен-бёрнсом; scale > 1 не должен вылезать за секцию */
+.hero { overflow: hidden; }
+
+/* Псевдоэлемент недоступен GSAP — амбиентный кен-бёрнс делаем CSS-анимацией.
+   Масштаб/дрейф ≤ 3.5%, медленно, alternate; только desktop и без reduce. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    /* Майже лінійний хід (плавні тільки розвороти) */
+    animation: hero-kenburns 23s cubic-bezier(0.25, 0.2, 0.75, 0.8) infinite alternate;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  /* Мобільні: власні кейфрейми з більшою відносною амплітудою —
+     відсотки від малого екрана інакше дають невидимі ~4px руху */
+  .hero::before {
+    animation: hero-kenburns-mobile 26s cubic-bezier(0.25, 0.2, 0.75, 0.8) infinite alternate;
+  }
+}
+@keyframes hero-kenburns-mobile {
+  from { transform: scaleX(-1) scale(1.06) translate(2.5%, 0); }
+  to   { transform: scaleX(-1) scale(1.12) translate(-3%, -1%); }
+}
+@keyframes hero-kenburns {
+  from { transform: scaleX(-1) scale(1.03) translate(1.2%, 0); }
+  to   { transform: scaleX(-1) scale(1.06) translate(-1.6%, -0.7%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Обёртки клавиш-декора: absolute inset:0 повторяет padding-box карточки,
+   поэтому проценты у .contact__decor не меняются; параллаксим обёртку,
+   не трогая matrix() самой картинки */
+.contact__decor-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1200px) {
+  body { font-size: 16px; }
+  /* Планшет: щільна навігація, щоб логотип не стискався */
+  .nav__menu { gap: 32px; }
+  .nav__links { gap: 24px; }
+  .nav__extra { gap: 24px; }
+  .nav__links a, .nav__phone, .nav__lang { font-size: 16px; }
+  /* Гігантський заголовок послуг масштабується, а не вилазить */
+  .giant { font-size: clamp(64px, 10.5vw, 125px); }
+  /* Читабельні фікс-розміри замість rem, що стискаються */
+  .stats__head p, .about__texts p, .clients__quote-body p, .contact__head p,
+  .service__text p, .hero__card-text p, .project__fact p { font-size: 16px; line-height: 1.2; }
+  .field label { font-size: 16px; }
+  .field input { font-size: 16px; }
+  .checkbox, .tag, .clients__badges span, .contact__chip { font-size: 14px; }
+  .btn-pill__label { font-size: 16px; }
+  .btn-circle { width: 48px; height: 48px; }
+  .btn-circle svg { width: 24px; height: 24px; }
+  .footer__col h4 { font-size: 20px; }
+  .footer__col li { font-size: 15px; }
+  .hero__body { flex-direction: column-reverse; margin-top: 60px; }
+  .clients__grid { grid-template-columns: repeat(2, 1fr); }
+  /* Картки в стовпчик; розкривається та, що зараз найбільше на екрані (JS):
+     згорнута — компактна смуга з фото та ім'ям, активна плавно виростає
+     по висоті й показує повний контент */
+  .projects__grid,
+  .projects__grid[data-open="1"],
+  .projects__grid[data-open="2"] { grid-template-columns: 1fr; transition: none; }
+  /* Згорнуті — 480px, активна плавно виростає від оригінального розміру */
+  .project {
+    min-height: 480px;
+    max-height: 480px;
+    transition: min-height 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+                max-height 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .project--wide { min-height: 480px; max-height: 480px; }
+  .project.is-open { min-height: 620px; max-height: 940px; }
+  .project--wide.is-open { min-height: 560px; max-height: 1000px; }
+  /* Широка картка на мобільному — як вузькі: фото цілком, рівне темне
+     затемнення і світлий текст */
+  .project--wide .project__bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.44) 0%,
+      rgba(0, 0, 0, 0.54) 100%
+    );
+  }
+  .project--wide h3,
+  .project--wide .project__fact p { color: #f4f6fb; }
+  /* Повний контент широкої картки має влізти у 560px */
+  .project { padding: 24px; }
+  .project__bottom { left: 24px; right: 24px; bottom: 24px; }
+  .project--wide .project__top { gap: 14px; }
+  .project--wide .project__facts { gap: 12px; }
+  .services__list { margin-left: 0; }
+  .contact__body { justify-content: stretch; }
+  .contact__form { padding: 0; }
+  .about__grid { grid-template-columns: 1fr; gap: 40px; }
+  /* В одну колонку десктопні відступи 171px не потрібні */
+  .about__left .section-label { margin-bottom: 24px; }
+  .about__statement { margin-bottom: 40px; }
+  .footer__top { flex-direction: column; }
+}
+
+@media (max-width: 900px) {
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 24, 46, 0.97);
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 50;
+  }
+  .nav__menu.is-open { transform: translateX(0); }
+  .nav__links { flex-direction: column; align-items: center; gap: 24px; }
+  .nav__extra { flex-direction: column; gap: 24px; }
+  /* Тап-таргет бургера >= 44px без зсуву макета */
+  .nav__burger { display: flex; z-index: 60; padding: 14px; margin: -14px; }
+  .hero { min-height: 100svh; padding-bottom: 40px; }
+  .hero .container { --hz: 1; zoom: 1; width: 100%; max-width: none; }
+  .hero::before { background-size: cover; background-position: center; }
+  .hero__title { font-size: clamp(38px, 13vw, 72px); }
+  /* Мобільна картка-карусель (правка дизайнера): трек зі свайпом,
+     праворуч визирає край наступної картки, трек іде під край екрана */
+  .hero__widget { display: block; width: calc(100% + var(--gutter)); }
+  .hero__dots { display: none; }
+  .hero__widget--carousel > .hero__card { display: none; }
+  .hero__track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-right: var(--gutter);
+    align-items: stretch;
+  }
+  .hero__track::-webkit-scrollbar { display: none; }
+  .hero__track .hero__card {
+    display: block;
+    flex: 0 0 84%;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    scroll-snap-align: start;
+    padding: 20px;
+    min-height: 0;
+  }
+  /* Внутрішня розкладка слайда: текст зверху, стрілка внизу праворуч */
+  .hero__track .hero__card-inner {
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+    gap: 14px;
+  }
+  .hero__track .hero__card-text { max-width: none; }
+  .hero__track .hero__card-text h3 {
+    font-size: 19px;
+    white-space: nowrap;
+    margin-bottom: 10px;
+    min-height: 0;
+  }
+  .hero__track .hero__card-text p { font-size: 15px; line-height: 1.3; }
+  .hero__track .btn-circle--sm {
+    margin-top: auto;
+    align-self: flex-end;
+    width: 44px;
+    height: 44px;
+  }
+  .hero__title { padding: 24px 0 40px; }
+  /* CTA: однакова висота пігулки і кружка, рівна лінія */
+  .hero__intro .btn-pill { align-items: center; }
+  .hero__intro .btn-pill__label { min-height: 50px; display: inline-flex; align-items: center; }
+  .hero__intro .btn-pill .btn-circle { width: 50px; height: 50px; }
+  /* Заголовок послуг: label над титулом, титул масштабується під екран */
+  .services__head { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
+  .giant { font-size: clamp(40px, 12.8vw, 64px); }
+  .projects__head { flex-wrap: wrap; }
+  .service { gap: 30px; min-height: 250px; max-height: 250px; }
+  .service__text { width: auto; flex: 1; }
+  .service__text h3 { font-size: 28px; }
+  /* Цифри: акуратний центрований стовпчик, без гігантських порожнин */
+  .stats { padding-top: 70px; }
+  .stats__head h2 { margin-bottom: 24px; }
+  .stats__row { gap: 36px; margin-top: 36px; }
+  .stats__item { align-items: center; }
+  .stats__item .stats__label { text-align: center; }
+  /* «Хто ми»: прибираємо десктопні відступи 171px */
+  .about { padding-top: 70px; }
+  .about__left .section-label { margin-bottom: 20px; }
+  .about__statement { margin-bottom: 36px; }
+  .contact__card { padding: 60px 24px; }
+  .contact__head { flex-direction: column; }
+  .contact__decor { display: none; }
+  .footer__cols { gap: 40px; }
+  .footer__bottom { margin-top: 60px; }
+
+  /* читаемость на малых экранах: фикс-размеры вместо масштабируемых rem */
+  body, .hero__card-text p, .service__text p, .about__texts p, .stats__head p,
+  .clients__quote-body p, .contact__head p, .project__fact p { font-size: 17px; line-height: 1.25; }
+  .hero__intro p { font-size: 17px; line-height: 1.25; max-width: 100%; }
+  .hero__card-text h3 { font-size: 20px; }
+  .nav__links a, .nav__phone, .nav__lang { font-size: 18px; }
+  .section-label { font-size: 24px; }
+  .service__text h3 { font-size: 26px; }
+  .field label { font-size: 17px; }
+  .field input { font-size: 16px; height: 48px; padding: 12px 16px; }
+  .checkbox, .tag, .clients__badges span, .contact__chip { font-size: 14px; }
+  /* Тап-таргет чекбокса */
+  .checkbox { min-height: 44px; }
+  .checkbox__box { width: 22px; height: 22px; }
+  .checkbox input:checked + .checkbox__box::after { width: 6px; height: 12px; }
+  .footer__col h4 { font-size: 20px; }
+  .footer__col li { font-size: 15px; }
+  .footer__socials a { font-size: 16px; }
+  .footer__legal { font-size: 13px; }
+  .btn-pill__label { font-size: 17px; padding: 14px 20px; }
+  .btn-circle { width: 48px; height: 48px; }
+  .btn-circle svg { width: 24px; height: 24px; }
+  .btn-circle--sm { width: 44px; height: 44px; }
+  .hero__card { min-height: 0; }
+  .stats__label { font-size: 22px; }
+  .stats__num { font-size: 64px; }
+  .clients__quote { min-height: 0; padding: 24px; gap: 24px; }
+  .clients__grid > * { min-height: 220px; }
+  .project h3 { font-size: 28px; }
+  .projects__head h2 { font-size: 40px; }
+  .contact__head h2, .clients__title { font-size: 34px; }
+  .contact__done { font-size: 16px; }
+}
+
+@media (max-width: 600px) {
+  :root { --gutter: 20px; }
+  .hero__intro h1 { font-size: 32px; }
+  .stats__head h2, .about__statement { font-size: 32px; }
+  .clients__grid { grid-template-columns: 1fr; }
+  .btn-pill__label { font-size: 16px; padding: 15px 18px; }
+  .btn-circle { width: 50px; height: 50px; }
+  .btn-circle svg { width: 26px; height: 26px; }
+  .footer__legal { gap: 16px; flex-wrap: wrap; }
+  /* Кнопка форми: на всю ширину картки, текст може переноситись —
+     нічого не обрізається overflow'ом картки */
+  .contact__actions { flex-direction: column; align-items: stretch; }
+  .contact__actions .contact__info { align-self: flex-start; margin-right: 0; }
+  .contact__actions .btn-pill { width: 100%; }
+  .contact__actions .btn-pill__label {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.1;
+    justify-content: center;
+    text-align: center;
+  }
+  .contact__done { text-align: center; }
+}

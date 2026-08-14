@@ -1,0 +1,10 @@
+# Служебное / local tooling
+.claude/
+
+# Тяжёлые исходники дизайна (не нужны на Pages)
+*.fig
+OriginalFrame.png
+Frame*.png
+
+# Несжатые оригиналы картинок (бэкап, ~18 МБ)
+assets/_originals/
